@@ -42,12 +42,16 @@ export function schedule(
   {
     destination = 'unknown',
     kitReadyDate = '',
-  }: { destination?: Destination; kitReadyDate?: string } = {},
+    minimumWorkMinutes = 0,
+  }: { destination?: Destination; kitReadyDate?: string; minimumWorkMinutes?: number } = {},
 ) {
   const minutes =
     planning.intakeMinutes +
     result.quantity * (result.steps * rates.minutesPerStep + result.handlingMinutes);
-  const build = Math.ceil(minutes / planning.minutesPerWeekday);
+  if (!Number.isSafeInteger(minimumWorkMinutes) || minimumWorkMinutes < 0 || minimumWorkMinutes >
+    (1000 - Math.max(...planning.queue) - planning.dispatchDays - Math.max(...planning.transit.regional)) * planning.minutesPerWeekday)
+    throw new RangeError('Invalid work minutes.');
+  const build = Math.ceil(Math.max(minutes, minimumWorkMinutes) / planning.minutesPerWeekday);
   const shipDays = planning.queue.map((days) => days + build + planning.dispatchDays);
   const transitDays =
     destination === 'domestic' || destination === 'regional' ? planning.transit[destination] : null;
