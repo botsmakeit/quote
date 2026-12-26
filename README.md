@@ -2,19 +2,34 @@
 
 MIT-licensed shared TypeScript planning engine for [Bots Make It](https://botsmakeit.com/). The website and local tools use this source, with one deterministic calculation. No actual supplier or negotiated rates, accepted quote prices, customer files, credentials or identities are included.
 
-## Local use
+## Agent-first local use
 
-Install Bun, clone this repository, then:
+Give your own approved AI agent the [source-analysis prompt](./bots-make-it-quote-kit.txt)
+and the original project files you authorize it to inspect (BOM, CAD, PDFs,
+images, assembly and quality requirements). The agent reads those original
+sources, cites evidence, reconciles conflicts, asks for missing facts and
+prepares a provisional assembly/quality plan and cost ledger. Do not replace
+originals with anonymous counts or summaries when analyzing the design.
+
+The repository does not run an AI model or automatically transfer files.
+Choose the agent and inference provider yourself; even a local app may use
+cloud inference, so check the provider permissions before authorizing file
+access. The optional BMI numeric advisory and final approved quote request
+are separate from source analysis.
+
+Install Bun, clone this repository, then use the deterministic tools on the
+reviewed inputs your agent prepares:
 
 ```sh
 bun quote.ts --blank > calculator.json
 bun quote.ts calculator.json
 bun quote.ts --assembly request.json
+bun quote.ts --rates
 bun quote.ts --cost ledger.example.json
 bun quote.ts --catalog ledger.example.json
 ```
 
-The versioned [assembly request example](https://botsmakeit.com/agents/example.json) can be saved locally. All amounts are integer EUR cents. The example ledger and public hourly planning rates are assumptions, not supplier quotes or current contracted rates. Unknown costs stay unknown. A planning estimate is not an accepted quote and cannot submit an order.
+The versioned [assembly request example](https://botsmakeit.com/agents/example.json) can be saved locally. The assembly estimator accepts reviewed structured facts; it is not a raw CAD/PDF/image reader or a substitute for the agent’s source analysis. All amounts are integer EUR cents. The example ledger and public hourly planning rates are assumptions, not supplier quotes or current contracted rates. Unknown costs stay unknown. A planning estimate is not an accepted quote and cannot submit an order.
 
 A reviewed supplier pack/tier or grouped operation tied to a specific batch may set
 `batchQuantity` on its `basis: "batch"` cost row. The same ledger rejects a
@@ -38,17 +53,17 @@ The CLI supports Node 24.11+ native TypeScript too: `node quote.ts --help`. The 
 
 ## Optional online advisory
 
-All calculation and intake processing stays on your device by default. Explicitly choosing the online advisory button or invoking `bun quote.ts --review request.json` sends one bounded request to https://botsmakeit.com/agents/review: only the unit count, operation count, distinct part-type count, sourcing flag and explicit civilian confirmation. No source text/files, names, dimensions, costs, budget, identity or source hashes. Normal connection metadata may be visible to the website. Its response is separate, provisional and never changes the local estimate. If the service is unavailable the local result remains usable.
+This repository’s deterministic tools run on your device by default; your chosen AI agent/provider is separate. Explicitly choosing the online advisory button or invoking `bun quote.ts --review request.json` sends one bounded request to https://botsmakeit.com/agents/review: only the unit count, operation count, distinct part-type count, sourcing flag and explicit civilian confirmation. No source text/files, names, dimensions, costs, budget, identity or source hashes. Normal connection metadata may be visible to the website. Its response is separate, provisional and never changes the local estimate. If the service is unavailable the local result remains usable.
 
-The [plain-text starter](./bots-make-it-quote-kit.txt) is only a prompt for approved tools. A locally running AI app does not guarantee confidentiality; check cloud sync and external tools. Never put customer designs or private evidence in this repository.
+Never put customer designs or private evidence in this repository.
 
 ## Agent-assisted quote requests
 
 Run `bun quote.ts --handoff` (or `node quote.ts --handoff`) to print a local review checklist; no network request or upload occurs. A local agent can also obtain the blank checklist from the read-only `quote_draft_template` WebMCP or public MCP tool. Do not provide private request data to those tools.
 
-After local analysis, have the agent fill the checklist locally and ask you to approve the exact quantity, destination country, sourcing, identity, file list (names, sizes and hashes) and any optional AI analysis before transmitting anything. Review the selected files themselves. Authorize the agent to use the existing [Get a quote](https://botsmakeit.com/quote/) form in your signed-in browser only for that exact approved request. Keep separate AI analysis consent off unless you approve it. Do not share browser credentials with the agent or allow direct private API calls.
+After local analysis, have the agent fill the checklist locally and ask you to approve the exact quantity, destination country, sourcing, signed-in account and file list (names, sizes and hashes) before transmitting anything. Review the selected files themselves and the [Bots Make It privacy notice](https://botsmakeit.com/privacy/), which describes how submitted original project files may be processed by its AI provider to prepare the quote. Authorize the agent to use the existing [Get a quote](https://botsmakeit.com/quote/) form in your signed-in browser only for that exact approved request. Do not share browser credentials with the agent or allow direct private API calls.
 
-The agent can select approved files and enter the reviewed values, use Request quote to check the account and verify the review screen, then use Send for review under your explicit approval. Changes require new approval. Check My orders for a confirmed request ID, especially before retrying an ambiguous submission. This only requests human review; it cannot place an order, accept a price or pay.
+The agent can select approved files and enter the reviewed values, use Request quote to check the account and verify the review screen, then use Send for review under your explicit approval. Changes to the request or disclosed data handling require new approval. Check My orders for a confirmed request ID, especially before retrying an ambiguous submission. This only requests human review; it cannot place an order, accept a price or pay.
 
 ## Releases
 

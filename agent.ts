@@ -19,18 +19,20 @@ export const serviceInfo = {
 // A local agent may prepare the existing authenticated form. This is a blank
 // local review checklist, not a submission API or permission to upload.
 export const quoteHandoff = {
-  version: 1,
+  version: 2,
   review: 'https://botsmakeit.com/quote/',
+  privacy: 'https://botsmakeit.com/privacy/',
   template: {
     quantity: null, country: null, sourcing: null,
-    attachments: [], providerAnalysisConsent: false,
+    attachments: [],
   },
   instructions: [
+    'First use the source-analysis prompt in https://github.com/botsmakeit/quote/blob/main/bots-make-it-quote-kit.txt with the original project files authorized for your chosen agent/provider. Review exact source facts, conflicts and missing information in that authorized workspace; the optional BMI numeric advisory is not file analysis.',
     'Complete this only locally: positive whole quantity, destination country, and who supplies the parts. Use send, direct, source or their applicable + combination in that order.',
     'List each exact file to share by local name, byte size and SHA-256. Do not send this checklist, filenames, hashes or any private data to public MCP or the online advisory.',
-    'Show the human the complete request and destination, the exact files and data that will be privately uploaded, their account identity on the website, and whether optional AI analysis is enabled. Keep provider analysis off unless separately approved.',
-    'Ask for explicit approval of that exact request before uploading or submitting. Changes to any file, quantity, country, sourcing, account or analysis consent require renewed approval.',
-    'Use the existing Get a quote form in the signed-in browser; do not extract credentials or call private APIs directly. Choose the approved files and enter quantity and country. Request quote checks the account and opens review. Verify the exact file bytes and reviewed values again, select sourcing and the separately approved analysis choice, then Send for review only within the human approval.',
+    'Show the human the complete request and destination, their signed-in account, and the exact files and data to be shared. Read the current Bots Make It privacy notice together: submitted original project files may be processed by its AI provider to prepare the quote.',
+    'Ask for explicit approval of that exact request before uploading or submitting. Changes to the files, quantity, country, sourcing or account require renewed approval. If the disclosed data handling changes, obtain renewed approval.',
+    'Use the existing Get a quote form in the signed-in browser; do not extract credentials or call private APIs directly. Choose the approved files and enter quantity and country. Request quote checks the account and opens review. Verify the exact file bytes and reviewed values again, select sourcing, acknowledge the privacy notice and Send for review only within the human approval.',
     'Verify the returned request in My orders. If submission is uncertain, check My orders before retrying. Do not place an order, approve a price, make a payment or promise delivery.',
   ],
   submitted: false,
