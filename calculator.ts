@@ -1,4 +1,4 @@
-import { costBuild, roundCostRatio } from './costing.ts';
+import { costBuild, roundCostRatio, type CostRow } from './costing.ts';
 
 // Shared by the local staff form and its standalone Node download. No service calls.
 export const currency = 'EUR';
@@ -48,6 +48,17 @@ function amount(value: string) {
   return parseCents(value);
 }
 
+// Only unit/consumption rates may be fractional cents. Parse the decimal
+// directly into the shared ledger's six-fractional-cent precision, rather than
+// rounding an exact supplier pack allocation before extending its quantity.
+function partRate(value: string) {
+  if (value === '') return null;
+  if (!/^\d{1,7}([.,]\d{1,8})?$/.test(value) || Number(value.replace(',', '.')) > 1_000_000)
+    throw Error('Enter €0–€1,000,000 per part with up to eight decimal places.');
+  const [whole, fraction = ''] = value.split(/[.,]/);
+  return Number(whole + fraction.padEnd(2, '0').slice(0, 2) + '.' + fraction.slice(2));
+}
+
 // One rounding step, on the batch. Integer arithmetic keeps the last cent on large amounts.
 export function includingVat(netCents: number, basisPoints: number) {
   if (
@@ -74,22 +85,23 @@ export function calculate(input: Inputs) {
   const quantity = count(input.quantity);
   const setup = amount(input.setup);
   const base = amount(input.unitCost);
-  let parts: number | null = 0;
   if (input.parts.length > maxParts) throw Error('Too many parts.');
-  for (const part of input.parts) {
+  const materialRows: CostRow[] = input.parts.map((part, i) => {
     if (part.name.length > 80 || /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(part.name))
       throw Error('Use a short, single-line part name.');
-    const units = count(part.units),
-      price = amount(part.price);
-    parts = units === null || price === null || parts === null ? null : parts + units * price;
-  }
+    return {
+      id: 'part-' + i, name: part.name.trim() || 'Part ' + (i + 1), cost: 'materials', basis: 'unit',
+      amount: count(part.units), rateCents: partRate(part.price),
+    };
+  });
+  const parts = materialRows.length ? costBuild({ quantity: 1, rows: materialRows }).total : 0;
   const batchCents =
     quantity === null || setup === null || base === null || parts === null
       ? null
       : costBuild({ quantity, rows: [
           { id: 'setup', name: 'Setup', cost: 'setup', basis: 'batch', amount: 1, rateCents: setup },
           { id: 'unit', name: 'Unit cost', cost: 'labor', basis: 'unit', amount: 1, rateCents: base },
-          { id: 'parts', name: 'Parts', cost: 'materials', basis: 'unit', amount: 1, rateCents: parts },
+          ...materialRows,
         ] }).total;
   if (batchCents !== null && !Number.isSafeInteger(batchCents)) throw Error('Batch cost is too large.');
   return {

@@ -1,6 +1,6 @@
 {
   "name": "@botsmakeit/quoting",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "type": "module",
   "exports": {
     ".": "./estimate.ts",

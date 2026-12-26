@@ -27,6 +27,13 @@ approved procurement decision.
 
 Optional browser calculator: open the HTML file from [Releases](https://github.com/botsmakeit/quote/releases), or generate it locally using `bun run build` and open `out/bots-make-it-local-quote.html`. No backend or account is required.
 
+The itemized calculator export can retain fractional-cent consumption rates in
+`parts[].price` (up to eight decimal places in EUR). Each material row is extended
+over the batch and rounded once by the shared ledger. The displayed per-unit
+parts amount is a rounded one-unit reference, not a whole-pack purchase quote.
+Use the detailed ledger for actual minimum order, whole-pack and landed cash
+requirements.
+
 The CLI supports Node 24.11+ native TypeScript too: `node quote.ts --help`. The build itself uses Bun.
 
 ## Optional online advisory
