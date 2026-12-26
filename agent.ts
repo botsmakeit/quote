@@ -16,6 +16,26 @@ export const serviceInfo = {
   exclusions:
     'No geometry verification, fabrication pricing, submission, approval, payment, booking or outreach.',
 };
+// A local agent may prepare the existing authenticated form. This is a blank
+// local review checklist, not a submission API or permission to upload.
+export const quoteHandoff = {
+  version: 1,
+  review: 'https://botsmakeit.com/quote/',
+  template: {
+    quantity: null, country: null, sourcing: null,
+    attachments: [], providerAnalysisConsent: false,
+  },
+  instructions: [
+    'Complete this only locally: positive whole quantity, destination country, and who supplies the parts. Use send, direct, source or their applicable + combination in that order.',
+    'List each exact file to share by local name, byte size and SHA-256. Do not send this checklist, filenames, hashes or any private data to public MCP or the online advisory.',
+    'Show the human the complete request and destination, the exact files and data that will be privately uploaded, their account identity on the website, and whether optional AI analysis is enabled. Keep provider analysis off unless separately approved.',
+    'Ask for explicit approval of that exact request before uploading or submitting. Changes to any file, quantity, country, sourcing, account or analysis consent require renewed approval.',
+    'Use the existing Get a quote form in the signed-in browser; do not extract credentials or call private APIs directly. Choose the approved files and enter quantity and country. Request quote checks the account and opens review. Verify the exact file bytes and reviewed values again, select sourcing and the separately approved analysis choice, then Send for review only within the human approval.',
+    'Verify the returned request in My orders. If submission is uncertain, check My orders before retrying. Do not place an order, approve a price, make a payment or promise delivery.',
+  ],
+  submitted: false,
+} as const;
+
 export function quoteForAgent(input: unknown) {
   const invalid = (message: string) => ({
     status: 'needs_information' as const,
@@ -66,6 +86,7 @@ export function quoteForAgent(input: unknown) {
 type ToolResults = {
   assembly_requirements: typeof serviceInfo;
   estimate_assembly: ReturnType<typeof quoteForAgent>;
+  quote_draft_template: typeof quoteHandoff;
 };
 export type AssemblyTool = {
   [K in keyof ToolResults]: {
@@ -87,6 +108,13 @@ export function registerTools(registry?: Registry | null, onReady = () => {}, on
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: async () => serviceInfo,
+    },
+    {
+      name: 'quote_draft_template',
+      description: 'Read the blank local review and approved browser handoff checklist. Accepts no customer data and cannot upload or submit.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async () => quoteHandoff,
     },
     {
       name: 'estimate_assembly',

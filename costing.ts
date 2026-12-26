@@ -22,6 +22,8 @@ export type CostRow = {
   name: string;
   cost: keyof Costs;
   basis: 'unit' | 'batch';
+  /** Exact reviewed batch size for a quantity-dependent pack, tier or grouped operation. */
+  batchQuantity?: number;
   /** Number of priced units or measured usage (minutes, grams, etc.). */
   amount: number | null;
   /** EUR cents; null means the rate has not been established. */
@@ -148,6 +150,9 @@ export function costBuild({
     )
       throw Error('Invalid cost row.');
     ids.add(row.id);
+    if (row.batchQuantity !== undefined &&
+        (row.basis !== 'batch' || !Number.isSafeInteger(row.batchQuantity) || row.batchQuantity !== quantity))
+      throw Error('Reviewed batch quantity differs. Rebuild quantity-dependent cost row ' + row.id + '.');
     if ('currency' in row && row.currency !== 'EUR')
       throw Error('Cost rates must be normalized to EUR.');
     if (

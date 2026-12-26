@@ -131,6 +131,7 @@ export function applySlicePlan<T extends Ledger>(
       }
     }
     const source = `${row.source} Offline slicer planning evidence ${evidence}; physical qualification pending.`;
+    const reviewed = quantity === undefined ? row : { ...row, batchQuantity: quantity };
     const wasteMg = material === undefined ? 0n : mg * BigInt(10_000 + material.wasteBps);
     if (a.mode === 'usage') {
       // Current ledger rate is authoritative; separate usage rows cannot change it.
@@ -138,14 +139,14 @@ export function applySlicePlan<T extends Ledger>(
       if (row.rateCents !== rate) throw Error('Reviewed usage rate differs from existing ledger.');
       return material !== undefined
         ? {
-            ...row,
+            ...reviewed,
             name: 'Print material (milligrams)',
             amount: integer(ceil(wasteMg, 10_000n)),
             rateQuantity: 1_000_000,
             source,
           }
         : {
-            ...row,
+            ...reviewed,
             name: 'Print occupancy (seconds)',
             amount: integer(seconds),
             rateQuantity: 3600,
@@ -164,7 +165,7 @@ export function applySlicePlan<T extends Ledger>(
       m * secondsPerHour + t * materialDenominator,
       materialDenominator * secondsPerHour * costPrecision,
     );
-    return { ...row, rateCents: integer(cents), source };
+    return { ...reviewed, rateCents: integer(cents), source };
   });
   if (
     applied !== allocations.size ||

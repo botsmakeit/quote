@@ -6,13 +6,16 @@ import { estimateForCatalog, rates } from './pricing.ts';
 import { commercialPreflight } from './commercial.ts';
 import { applySlicePlan } from './slice-ledger.ts';
 import { localAssemblyFile, readLocalFile } from './local/cli.ts';
+import { quoteHandoff } from './agent.ts';
 
 try {
   const [arg, file, evidence] = process.argv.slice(2);
   if (!arg || arg === '--help') {
-    console.log('bun quote.ts --blank > calculator.json\nbun quote.ts calculator.json\nbun quote.ts --assembly request.json\nbun quote.ts --review request.json  # explicit optional aggregate-only online advisory\nbun quote.ts --rates\nbun quote.ts --cost ledger.json\nbun quote.ts --catalog ledger.json\nbun quote.ts --commercial ledger.json\nbun quote.ts --slice-plan ledger.json evidence.json\nPrices are integer cents, nonbinding and never submitted.');
+    console.log('bun quote.ts --blank > calculator.json\nbun quote.ts calculator.json\nbun quote.ts --assembly request.json\nbun quote.ts --review request.json  # explicit optional aggregate-only online advisory\nbun quote.ts --handoff  # local approval checklist; no network\nbun quote.ts --rates\nbun quote.ts --cost ledger.json\nbun quote.ts --catalog ledger.json\nbun quote.ts --commercial ledger.json\nbun quote.ts --slice-plan ledger.json evidence.json\nPrices are integer cents, nonbinding and never submitted.');
   } else if (arg === '--blank') {
     console.log(exportInputs(blank));
+  } else if (arg === '--handoff') {
+    console.log(JSON.stringify(quoteHandoff, null, 2));
   } else if (arg === '--rates') {
     console.log(JSON.stringify({
       technical: { rateCents: rates.laborHourly * 100, rateQuantity: 60 },
