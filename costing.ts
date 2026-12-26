@@ -60,19 +60,22 @@ function safeInteger(n: bigint) {
 }
 
 // Offline purchase planning only: exact same-SKU demand in the same units as
-// the indivisible pack. No stock credit, minimum order, tier or supplier inference.
+// the indivisible order multiple and documented minimum. No stock, tier or supplier inference.
 export function purchasePacks({
-  perUnit, quantity, packSize,
+  perUnit, quantity, packSize, minimum = 0,
 }: {
   perUnit: number;
   quantity: number;
   packSize: number;
+  minimum?: number;
 }) {
   if (!Number.isSafeInteger(quantity) || quantity <= 0) throw Error('Invalid build quantity.');
   const required = scaled(perUnit, 'required quantity') * BigInt(quantity);
   const pack = scaled(packSize, 'pack quantity');
   if (!pack) throw Error('Pack quantity must be positive.');
-  const count = (required + pack - 1n) / pack;
+  const moq = scaled(minimum, 'minimum order quantity');
+  const order = required === 0n ? 0n : required > moq ? required : moq;
+  const count = (order + pack - 1n) / pack;
   const purchased = count * pack;
   // Convert the exact decimal string, not a potentially rounded large scaled
   // integer. Refuse values which cannot round-trip under the existing policy.

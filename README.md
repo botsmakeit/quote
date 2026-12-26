@@ -37,8 +37,11 @@ changed order quantity until those rows are reviewed again. A fixed batch setup
 or an ordinary per-unit expense needs no pin. For example, 20 pieces per unit
 require one 200-piece pack for 10 units but two packs for 11; use
 `purchasePacks({ perUnit: 20, quantity: 11, packSize: 200 })` and preserve the
-exact pack price and source on the row. This is planning, not available stock or an
-approved procurement decision.
+exact pack price and source on the row. If a supplier has a different minimum
+order and order multiple, pass both: `purchasePacks({ perUnit: 25, quantity: 1,
+packSize: 10, minimum: 20 })` buys 30, not 40. Use the reviewed price tier for
+the resulting purchase quantity and add applicable freight separately. This is
+planning, not available stock or an approved procurement decision.
 
 Optional browser calculator: open the HTML file from [Releases](https://github.com/botsmakeit/quote/releases), or generate it locally using `bun run build` and open `out/bots-make-it-local-quote.html`. No backend or account is required.
 
