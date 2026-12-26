@@ -9,7 +9,14 @@ import { localAssemblyFile, readLocalFile } from './local/cli.ts';
 import { quoteHandoff } from './agent.ts';
 
 try {
-  const [arg, file, evidence] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const [arg, file, evidence] = args;
+  const operands = !arg || ['--help', '--blank', '--handoff', '--rates'].includes(arg) ? 0
+    : arg === '--slice-plan' ? 2
+    : ['--assembly', '--review', '--cost', '--catalog', '--commercial'].includes(arg) ? 1
+    : arg.startsWith('-') ? -1 : 0;
+  if (operands < 0 || args.length !== (arg ? 1 + operands : 0))
+    throw Error('Use exactly the inputs shown by quote.ts --help. Original project files must be reviewed separately by your authorized agent.');
   if (!arg || arg === '--help') {
     console.log('bun quote.ts --blank > calculator.json\nbun quote.ts calculator.json\nbun quote.ts --assembly request.json\nbun quote.ts --review request.json  # explicit optional aggregate-only online advisory\nbun quote.ts --handoff  # local approval checklist; no network\nbun quote.ts --rates\nbun quote.ts --cost ledger.json\nbun quote.ts --catalog ledger.json\nbun quote.ts --commercial ledger.json\nbun quote.ts --slice-plan ledger.json evidence.json\nPrices are integer cents, nonbinding and never submitted.');
   } else if (arg === '--blank') {

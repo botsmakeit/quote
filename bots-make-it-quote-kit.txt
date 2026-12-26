@@ -17,14 +17,21 @@ without my separate authorization. If scope is unsafe or unclear, stop and
 ask for review.
 
 1. Establish the exact finished item, revision/configuration, intended batch
-   quantity, destination and who supplies the parts. List each source and
-   cite file/page/row/part/step references for the facts you extract. Mark
-   anything unreadable, unsupported, missing or contradictory.
+   quantity, destination and who supplies the parts. Account for EVERY
+   supplied original, including duplicates, unsupported and skipped files.
+   Keep one local coverage row per file (ID, name, size/hash if verified,
+   reviewed / limited / duplicate / pending, exact inspected scope and
+   evidence locations, and reason for anything incomplete). Link duplicates
+   only when identical bytes are verified. A missing tool, unreadable page,
+   restricted access or exceeded budget stays pending, not reviewed.
 2. Reconcile the original CAD, BOM, drawings, photos and assembly notes:
    physical parts, exact variants and quantities per finished unit, units,
    dimensions, interfaces, fit, tools, operations in order, and completion
-   checks. Distinguish observed facts from interpretations. A photo, CAD
-   envelope or parser result alone does not establish fit or functionality.
+   checks. Distinguish observed facts from interpretations. Cite exact
+   file/page/row/part/step locations. A photo, CAD envelope or lexical/mesh
+   summary alone does not establish fit or functionality. Native CAD is not
+   an image; inspect it with an authorized tool that supports the format or
+   mark it limited/pending with the reason.
 3. Identify sourcing, fabrication, setup, assembly, inspection, rework and
    packing requirements. Retain the exact source references; ask the single
    most important missing question before proceeding. Suggest design or
@@ -38,8 +45,9 @@ ask for review.
    do not invent timing, stock, price, shipping, fit or safety certification.
    Distinguish required/consumed parts from whole-pack purchasing and
    measured active labor from waiting or machine occupancy.
-5. Present a concise source-backed summary, conflicts/gaps, one essential
-   question, and unapproved estimates or proposed improvements. If unresolved
+5. Present the complete local coverage list, concise source-backed summary,
+   conflicts/gaps, one essential question, and unapproved estimates or
+   proposed improvements. If unresolved
    source issues remain, don't present a production-ready guide or firm quote.
 
 --- Human-approved handoff ---
@@ -50,7 +58,10 @@ numeric only; never use it in place of reading the original files.
 
 Show me the exact request, quantity, destination country, supply choice,
 signed-in account and original files to share (names, sizes, hashes).
-Review the current https://botsmakeit.com/privacy/ notice with me: submitted
+Show which supplied originals are not included and why; never silently omit
+or convert a source. If an exact file cannot be uploaded, ask about an
+authorized sharing route before proceeding.
+Review the current https://botsmakeit.com/privacy/ notice with me: authorized
 staff may use Bots Make It’s configured AI provider to analyze submitted
 text, PDFs and images for quote preparation. Native CAD is summarized
 locally. Do not upload if I have not approved that handling.

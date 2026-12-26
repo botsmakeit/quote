@@ -10,6 +10,11 @@ images, assembly and quality requirements). The agent reads those original
 sources, cites evidence, reconciles conflicts, asks for missing facts and
 prepares a provisional assembly/quality plan and cost ledger. Do not replace
 originals with anonymous counts or summaries when analyzing the design.
+Keep one local coverage row for every supplied original, even a duplicate,
+unsupported or skipped file. Record inspected scope/evidence locations and
+why anything remains limited or pending. A CAD summary is not a full CAD
+inspection; use an authorized suitable tool or record the limitation. The
+calculator itself does not inspect original source files.
 
 The repository does not run an AI model or automatically transfer files.
 Choose the agent and inference provider yourself; even a local app may use
@@ -21,6 +26,8 @@ Install Bun, clone this repository, then use the deterministic tools on the
 reviewed inputs your agent prepares:
 
 ```sh
+git clone https://github.com/botsmakeit/quote.git
+cd quote
 bun quote.ts --blank > calculator.json
 bun quote.ts calculator.json
 bun quote.ts --assembly request.json
@@ -29,7 +36,7 @@ bun quote.ts --cost ledger.example.json
 bun quote.ts --catalog ledger.example.json
 ```
 
-The versioned [assembly request example](https://botsmakeit.com/agents/example.json) can be saved locally. The assembly estimator accepts reviewed structured facts; it is not a raw CAD/PDF/image reader or a substitute for the agent’s source analysis. Totals are integer EUR cents. Component rates may retain fractional cents. The example ledger and public hourly planning rates are assumptions, not supplier quotes or current contracted rates. Unknown costs stay unknown. A planning estimate is not an accepted quote and cannot submit an order.
+Save the [assembly request example](https://botsmakeit.com/agents/example.json) as `request.json` before running `--assembly`. Each CLI command takes exactly the inputs shown by `--help`; it rejects extra files or unknown options instead of ignoring them. The assembly estimator accepts reviewed structured facts; it is not a raw CAD/PDF/image reader or a substitute for the agent’s source analysis. Totals are integer EUR cents. Component rates may retain fractional cents. The example ledger and public hourly planning rates are assumptions, not supplier quotes or current contracted rates. Unknown costs stay unknown. A planning estimate is not an accepted quote and cannot submit an order.
 
 A reviewed supplier pack/tier or grouped operation tied to a specific batch may set
 `batchQuantity` on its `basis: "batch"` cost row. The same ledger rejects a
@@ -43,7 +50,7 @@ packSize: 10, minimum: 20 })` buys 30, not 40. Use the reviewed price tier for
 the resulting purchase quantity and add applicable freight separately. This is
 planning, not available stock or an approved procurement decision.
 
-Optional browser calculator: open the HTML file from [Releases](https://github.com/botsmakeit/quote/releases), or generate it locally using `bun run build` and open `out/bots-make-it-local-quote.html`. No backend or account is required.
+Optional browser calculator: open the HTML file from [Releases](https://github.com/botsmakeit/quote/releases), or generate it locally using `bun run build` and open `out/bots-make-it-local-quote.html`. No backend or account is required. Import/Export in the HTML handles an aggregate cost summary (not original project files or an itemized ledger). Use the CLI for detailed ledger estimates.
 
 The itemized calculator export can retain fractional-cent consumption rates in
 `parts[].price` (up to eight decimal places in EUR). Each material row is extended
@@ -64,7 +71,7 @@ Never put customer designs or private evidence in this repository.
 
 Run `bun quote.ts --handoff` (or `node quote.ts --handoff`) to print a local review checklist; no network request or upload occurs. A local agent can also obtain the blank checklist from the read-only `quote_draft_template` WebMCP or public MCP tool. Do not provide private request data to those tools.
 
-After local analysis, have the agent fill the checklist locally and ask you to approve the exact quantity, destination country, sourcing, signed-in account and file list (names, sizes and hashes) before transmitting anything. Review the selected files themselves and the [Bots Make It privacy notice](https://botsmakeit.com/privacy/), which describes how authorized staff may use the configured AI provider to analyze submitted text, PDFs and images for quote preparation. Native CAD is summarized locally. No automatic pricing or approval occurs. Authorize the agent to use the existing [Get a quote](https://botsmakeit.com/quote/) form in your signed-in browser only for that exact approved request. Do not share browser credentials with the agent or allow direct private API calls.
+After local analysis, have the agent fill the checklist locally and ask you to approve the exact quantity, destination country, sourcing, signed-in account and file list (names, sizes and hashes) before transmitting anything. Show any original omitted from the upload and why, rather than silently dropping or converting it. Review the selected files themselves and the [Bots Make It privacy notice](https://botsmakeit.com/privacy/), which describes how authorized staff may use the configured AI provider to analyze submitted text, PDFs and images for quote preparation. Native CAD is summarized locally. No automatic pricing or approval occurs. Authorize the agent to use the existing [Get a quote](https://botsmakeit.com/quote/) form in your signed-in browser only for that exact approved request. Do not share browser credentials with the agent or allow direct private API calls.
 
 The agent can select approved files and enter the reviewed values, use Request quote to check the account and verify the review screen, then use Send for review under your explicit approval. Changes to the request or disclosed data handling require new approval. Check My orders for a confirmed request ID, especially before retrying an ambiguous submission. This only requests human review; it cannot place an order, accept a price or pay.
 
