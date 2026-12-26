@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src https://botsmakeit.com/agents/review; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Local quoting tool | Bots Make It</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          100%/1.5 system-ui,
+          sans-serif;
+        color: #21251f;
+        background: #faf9f5;
+        --line: #dadbd3;
+        --red: #b63715;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 51rem;
+        margin: auto;
+        padding: clamp(1rem, 5vw, 3rem);
+      }
+      header,
+      nav,
+      .name,
+      dt,
+      dd {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      header {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .name {
+        font:
+          bold 1.28rem Arial,
+          sans-serif;
+        letter-spacing: -0.06em;
+      }
+      .mark {
+        transform: skew(-19deg);
+        color: var(--red);
+        width: 1.12em;
+      }
+      i {
+        display: block;
+        background: currentColor;
+        height: 0.26em;
+        border-radius: 0.02em 0.2em 0.2em 0.02em;
+      }
+      i + i {
+        margin-top: 0.095em;
+      }
+      i:nth-child(2) {
+        width: 0.805em;
+      }
+      i:last-child {
+        width: 1.04em;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        background: white;
+        border: 1px solid #bcbbb3;
+        color: inherit;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        min-height: 2.75rem;
+        border-radius: 2rem;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #f4eee9;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
+      }
+      h1 {
+        margin: 2.5rem 0 0.4rem;
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        line-height: 1.07;
+        letter-spacing: -0.055em;
+      }
+      p {
+        margin: 0.5rem 0;
+        color: #4e544b;
+      }
+      fieldset {
+        margin: 1.4rem 0 0.75rem;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+      }
+      label {
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        display: block;
+        margin-top: 0.35rem;
+        padding: 0.65rem 0.8rem;
+        width: 100%;
+        min-height: 3rem;
+        border-radius: 0.6rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 400;
+      }
+      textarea { min-height: 7rem; resize: vertical; }
+      .wide { grid-column: 1 / -1; }
+      input[type="checkbox"] { display:inline-block; width:auto; min-height:auto; margin:0 0.4rem 0 0; }
+      input[hidden] {
+        display: none;
+      }
+      small,
+      details,
+      #notice,
+      .note {
+        font-size: 0.91rem;
+        font-weight: 400;
+      }
+      #notice {
+        color: #335743;
+        font-weight: 600;
+        margin: 0.5rem 0;
+      }
+      #notice.error {
+        color: var(--red);
+      }
+      #notice:empty {
+        margin: 0;
+      }
+      dl {
+        margin: 1.4rem 0 0.85rem;
+        padding: 0.35rem 1.2rem;
+        border-radius: 1rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+      }
+      dl div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+        justify-content: space-between;
+        padding: 0.85rem 0;
+      }
+      dl div + div,
+      details {
+        border-top: 1px solid var(--line);
+      }
+      dd {
+        margin: 0;
+        font-weight: 650;
+        font-size: 1.15rem;
+      }
+      dl div:first-child {
+        font-weight: 650;
+      }
+      dl div:first-child dd {
+        color: var(--red);
+        font-size: 1.55rem;
+        letter-spacing: -0.03em;
+      }
+      details {
+        margin-top: 1.2rem;
+        padding-top: 1rem;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      pre {
+        padding: 0.8rem;
+        background: #efeee9;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        border-radius: 0.5rem;
+      }
+      @media (max-width: 30rem) {
+        fieldset {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.75rem;
+        }
+        h1 {
+          margin-top: 1.75rem;
+        }
+        button {
+          padding-inline: 0.8rem;
+        }
+        nav {
+          gap: 0.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="name">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Bots Make It
+        </div>
+        <nav aria-label="Summary files">
+          <button type="button" id="export" disabled>Export</button>
+          <button type="button" id="import" disabled>Import</button>
+          <input
+            hidden
+            type="file"
+            accept=".json,application/json"
+            id="file"
+            aria-label="Import a cost summary"
+          />
+        </nav>
+      </header>
+      <h1>Local quoting tool</h1>
+      <p>Estimate a batch with your own costs or review an assembly locally. Nothing is sent unless you explicitly request an online advisory.</p>
+      <noscript>Open this file in a browser with JavaScript enabled to calculate an estimate.</noscript>
+      <fieldset disabled aria-label="Your costs in euros" aria-describedby="hint">
+        <label
+          >Quantity<input id="quantity" autocomplete="off" inputmode="numeric" placeholder="1–10,000"
+        /></label>
+        <label
+          >One-time setup (€)<input
+            id="setup"
+            autocomplete="off"
+            inputmode="decimal"
+            placeholder="Batch cost"
+        /></label>
+        <label
+          >Cost per unit (€)<input
+            id="unitCost"
+            autocomplete="off"
+            inputmode="decimal"
+            placeholder="Parts and work"
+        /></label>
+        <label
+          >VAT rate (%) <small>Optional</small
+          ><input id="vatPercent" autocomplete="off" inputmode="decimal" placeholder="Unknown"
+        /></label>
+      </fieldset>
+      <p class="note" id="hint">
+        Enter costs before VAT. Use 0 for no charge. Blank costs stay unknown.
+      </p>
+      <p id="notice" role="status"></p>
+      <dl aria-label="Planning estimate" aria-live="polite" aria-atomic="true">
+        <div>
+          <dt>Batch before VAT</dt>
+          <dd id="batch">—</dd>
+        </div>
+        <div>
+          <dt>Average per unit before VAT</dt>
+          <dd id="unit">—</dd>
+        </div>
+        <div>
+          <dt>Batch including VAT</dt>
+          <dd id="gross">—</dd>
+        </div>
+      </dl>
+      <p class="note">
+        Only the costs you enter are included. Bots Make It confirms a price after reviewing your
+        request.
+      </p>
+      <details>
+        <summary>Estimate an assembly from your parts and steps</summary>
+        <p>These details are processed on your device by the same assembly estimator used online. The result is a planning estimate, not a quote or physical review.</p>
+        <fieldset id="assembly-fields" disabled aria-label="Local assembly inputs">
+          <label>Quantity<input id="assembly-quantity" inputmode="numeric" autocomplete="off" placeholder="1–100" /></label>
+          <label>Revision<input id="assembly-revision" autocomplete="off" maxlength="36" placeholder="A" /></label>
+          <label>Who supplies the parts?<select id="assembly-sourcing"><option value="send">I send them</option><option value="direct">My supplier sends them</option><option value="source">Bots Make It sources them</option></select></label>
+          <label>Parts allowance per unit (€; optional)<input id="assembly-budget" inputmode="decimal" autocomplete="off" placeholder="Unknown" /></label>
+          <label class="wide">Parts and counts (one per line)<textarea id="assembly-parts" maxlength="12000" placeholder="Enclosure, 1"></textarea></label>
+          <label class="wide">Assembly steps (one per line)<textarea id="assembly-steps" maxlength="12000" placeholder="Mount the enclosure."></textarea></label>
+          <label class="wide"><input id="assembly-civilian" type="checkbox" /> Confirm civilian commercial assembly only</label>
+        </fieldset>
+        <p id="assembly-estimate" role="status" aria-live="polite"></p>
+        <p class="note">Optional online advisory sends only the quantity, counts of operations and part types, whether Bots Make It sources parts, and civilian confirmation. Parts names, steps, revision, costs and budget stay on this device. The website may receive normal connection metadata (such as your IP address). No request or order is submitted.</p>
+        <button type="button" id="assembly-review" disabled>Request online advisory</button>
+        <p id="assembly-advisory" role="status" aria-live="polite"></p>
+      </details>
+      <details>
+        <summary>How to prepare a cost summary</summary>
+        <p>
+          Add parts, labor and any other recurring costs to get the cost of one unit. Enter one-time
+          costs separately. The tool spreads setup over the batch and rounds per-unit costs to cents.
+        </p>
+        <p>
+          Export saves only your inputs. Prepare this JSON yourself or with a local agent, then import
+          it to recalculate. Use numbers in quotes and leave unknowns blank. Keep the parts list empty.
+          Leave out names, designs and order details.
+        </p>
+        <pre id="example"></pre>
+        <p>
+          Use this summary only with a calculator. The online request editor uses a different draft
+          format.
+        </p>
+      </details>
+    </main>
+    <!-- local-calculator -->
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "quantity": 1,
+  "marginBps": 2500,
+  "rows": [
+    {"id":"panel","name":"Enclosure panel","cost":"materials","basis":"unit","amount":2,"rateCents":350,"source":"Illustrative component allowance, not a supplier quote"},
+    {"id":"fasteners","name":"Fasteners","cost":"materials","basis":"unit","amount":6,"rateCents":8.25,"source":"Illustrative per-fastener allowance"},
+    {"id":"prep","name":"Batch setup and kitting (minutes)","cost":"setup","basis":"batch","amount":5,"rateCents":4800,"rateQuantity":60,"source":"Illustrative operation timing and planning labor rate"},
+    {"id":"fit","name":"Assemble panels and fasteners (minutes)","cost":"labor","basis":"unit","amount":8,"rateCents":4800,"rateQuantity":60,"source":"Illustrative operation timing and planning labor rate"},
+    {"id":"qa","name":"Inspect fit and fasteners (minutes)","cost":"qa","basis":"unit","amount":2,"rateCents":4800,"rateQuantity":60,"source":"Illustrative operation timing and planning labor rate"},
+    {"id":"packing","name":"Packaging materials","cost":"packing","basis":"unit","amount":1,"rateCents":125,"source":"Illustrative packaging allowance"}
+  ]
+}

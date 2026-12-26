@@ -9,11 +9,10 @@ by itself, send a request or calculate a price.
 
 1. Copy the prompt below into your chosen tool.
 2. Review its draft and remove any confidential details.
-3. At https://botsmakeit.com/orders/new/ sign in, choose Import draft, paste
-   only the completed JSON and select Fill form. Check all three fields.
-   The online editor requires a supporting file for review. Selected files
-   upload privately as soon as you add them there.
-   Choose Submit request only when you want a person to review the build.
+3. At https://botsmakeit.com/quote/ enter quantity and destination and
+   attach the original source documents and useful reviewed notes.
+   Sign in if required and check who supplies the parts.
+   Choose Send for review only when you want a person to review the build.
    A request is not an order. Wait for confirmation before shipping parts.
 
 --- Prompt ---
@@ -29,8 +28,7 @@ Cite the affected page, step or part. Flag unreadable files and assumptions.
 Never invent measurements or confirm fit, price or delivery.
 
 Give me a short summary. If something essential is missing, ask the single
-most useful question first. Once the scope is clear, return a separate
-plain JSON object with only the three fields below.
+most useful question first. Once the scope is clear, return this short planning summary for my own review.
 
 {"quantity":null,"brief":"","sourcing":null}
 

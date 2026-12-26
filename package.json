@@ -1,0 +1,46 @@
+{
+  "name": "@botsmakeit/quoting",
+  "version": "0.3.0",
+  "type": "module",
+  "exports": {
+    ".": "./estimate.ts",
+    "./scope": "./scope.ts",
+    "./agent": "./agent.ts",
+    "./intake": "./intake.ts",
+    "./images": "./images.ts",
+    "./schedule": "./schedule.ts",
+    "./calculator": "./calculator.ts",
+    "./worksheet": "./worksheet.ts",
+    "./pricing": "./pricing.ts",
+    "./costing": "./costing.ts",
+    "./remote-review": "./remote-review.ts",
+    "./commercial": "./commercial.ts",
+    "./slice-ledger": "./slice-ledger.ts"
+  },
+  "scripts": {
+    "quote": "bun quote.ts",
+    "build": "bun local/build.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/botsmakeit/quote.git"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "packageManager": "bun@1.5.0",
+  "files": [
+    "*.ts",
+    "ledger.example.json",
+    "local",
+    "bots-make-it-quote-kit.txt",
+    "README.md",
+    "LICENSE"
+  ]
+}
