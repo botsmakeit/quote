@@ -1,4 +1,5 @@
-import { blank, calculate, money, exportInputs, importInputs, maxBytes } from '../calculator.ts';
+import { blank, calculate, money, parseCents, exportInputs, importInputs, maxBytes } from '../calculator.ts';
+import { rangeMessage } from '../scope.ts';
 import { localAssemblyReview, requestReview } from '../remote-review.ts';
 
 const input = (id: string) => document.querySelector<HTMLInputElement>('#' + id)!;
@@ -81,10 +82,20 @@ const reviewButton = button('assembly-review');
 const value = (id: string) => document.querySelector<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('#assembly-'+id)!.value;
 let revision = 0;
 function assemble() {
-  const budget = value('budget').trim();
+  const invalid = (clarification: string) => ({
+    local: { status: 'needs_information' as const, clarification }, request: null,
+  });
+  const quantity = value('quantity').trim();
+  if (!/^[1-9][0-9]*$/.test(quantity)) return invalid(rangeMessage);
+  let cents;
+  try {
+    cents = parseCents(value('budget'));
+  } catch {
+    return invalid('Enter euros with up to two decimal places and no thousands separators.');
+  }
   return localAssemblyReview({
-    quantity:Number(value('quantity')),revision:value('revision'),sourcing:[value('sourcing')],
-    ...(budget && { budget:Number(budget.replace(',','.')) }),
+    quantity:Number(quantity),revision:value('revision'),sourcing:[value('sourcing')],
+    ...(cents !== null && { budget: cents / 100 }),
     partsList:value('parts'),instructions:value('steps'),civilian:input('assembly-civilian').checked,
   });
 }

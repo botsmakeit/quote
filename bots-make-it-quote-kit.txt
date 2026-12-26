@@ -51,8 +51,9 @@ numeric only; never use it in place of reading the original files.
 Show me the exact request, quantity, destination country, supply choice,
 signed-in account and original files to share (names, sizes, hashes).
 Review the current https://botsmakeit.com/privacy/ notice with me: submitted
-original project files may be processed by Bots Make It’s AI provider to
-prepare the quote. Do not upload if I have not approved that handling.
+staff may use Bots Make It’s configured AI provider to analyze submitted
+text, PDFs and images for quote preparation. Native CAD is summarized
+locally. Do not upload if I have not approved that handling.
 Only after I approve those exact details may you use my signed-in browser
 at https://botsmakeit.com/quote/ to upload the approved files and send for
 review. Reconfirm if the request or disclosed data handling changes. Check My orders before retrying an
